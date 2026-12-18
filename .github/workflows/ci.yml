@@ -59,21 +59,25 @@ jobs:
           shellcheck --version
           shellcheck -s sh statusline.sh install.sh tests/*.sh
 
-  python-3-9:
-    name: test (Python 3.9)
+  python-3-8:
+    # Oldest supported Python. A container is used because setup-python no
+    # longer ships 3.8 for current Ubuntu runners.
+    name: test (Python 3.8)
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    container: python:3.8-slim
     steps:
-      - uses: actions/checkout@v4
+      - name: Install git
+        run: |
+          apt-get update -q
+          apt-get install -y -q --no-install-recommends git
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.9'
+      - uses: actions/checkout@v4
 
       - name: Check the interpreter on PATH
         run: |
           python3 --version
-          python3 -c 'import sys; assert sys.version_info[:2] == (3, 9), sys.version'
+          python3 -c 'import sys; assert sys.version_info[:2] == (3, 8), sys.version'
 
       - name: Byte-compile statusline.py
         run: python3 -m py_compile statusline.py

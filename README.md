@@ -362,7 +362,7 @@ python3 statusline.py --version
 
 Both test scripts run in throwaway temporary directories (temporary `HOME`, `TMPDIR` and config
 dir) and never touch your real Claude Code settings. Git checks are skipped if `git` is not
-installed. CI runs them on Ubuntu and macOS, under `dash`, with `shellcheck`, and on Python 3.9.
+installed. CI runs them on Ubuntu and macOS, under `dash`, with `shellcheck`, and on Python 3.8 (the oldest supported version).
 
 ## License
 
