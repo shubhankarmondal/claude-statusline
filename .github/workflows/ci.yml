@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show tool versions
+        run: |
+          python3 --version
+          git --version
+          ls -l /bin/sh
+
+      - name: Syntax-check shell scripts (sh -n)
+        run: |
+          for f in statusline.sh install.sh tests/*.sh; do
+            echo "sh -n $f"
+            sh -n "$f"
+          done
+
+      - name: Byte-compile statusline.py
+        run: python3 -m py_compile statusline.py
+
+      - name: Smoke test (sh)
+        run: sh tests/smoke-test.sh
+
+      - name: Install test (sh)
+        run: sh tests/install-test.sh
+
+      - name: Smoke test (dash)
+        if: runner.os == 'Linux'
+        run: dash tests/smoke-test.sh
+
+      - name: Install test (dash)
+        if: runner.os == 'Linux'
+        run: dash tests/install-test.sh
+
+      - name: ShellCheck
+        if: runner.os == 'Linux'
+        run: |
+          if ! command -v shellcheck >/dev/null 2>&1; then
+            sudo apt-get update -q
+            sudo apt-get install -y -q shellcheck
+          fi
+          shellcheck --version
+          shellcheck -s sh statusline.sh install.sh tests/*.sh
+
+  python-3-9:
+    name: test (Python 3.9)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.9'
+
+      - name: Check the interpreter on PATH
+        run: |
+          python3 --version
+          python3 -c 'import sys; assert sys.version_info[:2] == (3, 9), sys.version'
+
+      - name: Byte-compile statusline.py
+        run: python3 -m py_compile statusline.py
+
+      - name: Smoke test
+        run: sh tests/smoke-test.sh
+
+      - name: Install test
+        run: sh tests/install-test.sh

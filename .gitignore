@@ -1,0 +1,25 @@
+# Python caches
+__pycache__/
+*.py[cod]
+
+# macOS
+.DS_Store
+
+# Editor swap and backup files
+*.swp
+*.swo
+.*.sw?
+*~
+.idea/
+.vscode/
+
+# Backups, including settings.json backups made by install.sh
+*.bak*
+settings.json.bak-*
+
+# Never commit credentials, secrets or local overrides
+.credentials.json
+.env
+.env.*
+settings.local.json
+history.jsonl

@@ -1,0 +1,30 @@
+{
+  "cwd": "__CWD__",
+  "model": {
+    "id": "claude-fable-5-2",
+    "display_name": "Fable 5.2"
+  },
+  "effort": {
+    "level": null
+  },
+  "context_window": {
+    "used_percentage": "42.6",
+    "context_window_size": 0,
+    "current_usage": {
+      "input_tokens": 50000
+    }
+  },
+  "rate_limits": {
+    "five_hour": "23%",
+    "seven_day": {
+      "used_percentage": "61.4",
+      "resets_at": 1750270000
+    },
+    "seven_day_fable": {
+      "used_percentage": 12,
+      "resets_at": null
+    },
+    "seven_day_opus": [30, 1750270000],
+    "spend_limit": null
+  }
+}

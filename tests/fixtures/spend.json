@@ -1,0 +1,20 @@
+{
+  "hook_event_name": "Status",
+  "cwd": "__CWD__",
+  "model": {
+    "id": "claude-fable-5-2",
+    "display_name": "Fable 5.2"
+  },
+  "workspace": {
+    "current_dir": "__CWD__"
+  },
+  "rate_limits": {
+    "spend_limit": {
+      "used_percentage": 62.8,
+      "resets_at": 1752000000,
+      "used_usd": 314.12,
+      "limit_usd": 500,
+      "period": "monthly"
+    }
+  }
+}
